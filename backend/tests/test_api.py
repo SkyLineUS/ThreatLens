@@ -112,13 +112,16 @@ def test_import_search_and_details(client):
     assert result.status_code == 200, result.text
     first = result.json()
     assert first["has_more"]
-    assert first["events"][0]["host"] == "demo-win.test"
     second = client.get("/api/events?outcome=failure&sort=host&direction=asc&limit=1&offset=1").json()
     assert not second["has_more"]
-    assert second["events"][0]["host"] == "demo.test"
+    pages = first["events"] + second["events"]
+    assert {event["host"] for event in pages} == {"demo-win.test", "demo.test"}
+    # Punctuation can sort differently depending on the database collation.
+    reverse = client.get("/api/events?outcome=failure&sort=host&direction=desc&limit=2").json()
+    assert reverse["events"] == list(reversed(pages))
     search = client.get("/api/events?q=192.0.2.8&source=linux-auth").json()
     assert len(search["events"]) == 2
-    event_id = first["events"][0]["id"]
+    event_id = next(event["id"] for event in pages if event["source_format"] == "windows-security")
     assert client.get(f"/api/events/{event_id}").json()["source_ref"] == "windows:4625:123"
     assert client.get("/api/events/00000000-0000-0000-0000-000000000000").status_code == 404
     assert client.get("/api/events?q=%25").json()["events"] == []
