@@ -1,0 +1,44 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: threatlens
+      POSTGRES_USER: threatlens
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env using the README setup steps}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "threatlens", "-d", "threatlens"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: "postgresql://threatlens:${POSTGRES_PASSWORD}@db:5432/threatlens"
+      THREATLENS_DETECTION_CONFIG: ${THREATLENS_DETECTION_CONFIG:-}
+      THREATLENS_AI_ENABLED: ${THREATLENS_AI_ENABLED:-0}
+      THREATLENS_OPENAI_MODEL: ${THREATLENS_OPENAI_MODEL:-}
+      THREATLENS_PUBLIC_ORIGIN: ${THREATLENS_PUBLIC_ORIGIN:-}
+      THREATLENS_OTX_ENABLED: ${THREATLENS_OTX_ENABLED:-0}
+      THREATLENS_OTX_API_KEY: ${THREATLENS_OTX_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+  web:
+    build: ./frontend
+    environment:
+      THREATLENS_API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  postgres_data:

@@ -1,0 +1,4 @@
+Dec 10 18:40:00 demo.test sshd[210]: Failed password for invalid user demo from 192.0.2.8 port 42318 ssh2
+Dec 10 18:41:00 demo.test sshd[220]: Accepted publickey for demo from 192.0.2.8 port 42320 ssh2
+Dec 10 18:42:00 demo.test sudo[221]: demo : TTY=pts/0 ; PWD=/home/demo ; USER=root ; COMMAND=/usr/bin/id
+Dec 10 18:43:00 demo.test sshd[220]: pam_unix(sshd:session): session opened for user demo

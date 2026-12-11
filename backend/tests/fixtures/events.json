@@ -1,0 +1,10 @@
+[
+  {
+    "occurred_at": "2026-12-10T13:40:00-05:00",
+    "host": "DEMO.TEST.",
+    "account": "demo",
+    "source_ip": "::ffff:192.0.2.8",
+    "category": "authentication",
+    "outcome": "failure"
+  }
+]

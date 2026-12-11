@@ -1,0 +1,15 @@
+<Events>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <EventID>4625</EventID>
+      <TimeCreated SystemTime="2026-12-10T18:44:00.1234567Z"/>
+      <EventRecordID>123</EventRecordID>
+      <Channel>Security</Channel>
+      <Computer>DEMO-WIN.TEST.</Computer>
+    </System>
+    <EventData>
+      <Data Name="TargetUserName">demo</Data>
+      <Data Name="IpAddress">::ffff:192.0.2.8</Data>
+    </EventData>
+  </Event>
+</Events>
