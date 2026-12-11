@@ -1,5 +1,7 @@
 # ThreatLens
 
+[![CI status on master](https://github.com/SkyLineUS/ThreatLens/actions/workflows/ci.yml/badge.svg?branch=master&event=push)](https://github.com/SkyLineUS/ThreatLens/actions/workflows/ci.yml?query=branch%3Amaster+event%3Apush)
+
 ThreatLens is a local SIEM portfolio project. Load synthetic events or import local log exports, then inspect normalized records and triage generated alerts.
 
 ![ThreatLens dashboard with synthetic security events, an hourly activity chart, and recent alerts and incidents](docs/dashboard.jpg)
